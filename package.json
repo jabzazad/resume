@@ -1,0 +1,19 @@
+{
+  "name": "jabzazad",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "optimize-images": "node scripts/optimize-images.mjs",
+    "optimize-rider-sprite": "node scripts/optimize-rider-sprite.mjs",
+    "build-skyline": "node scripts/pixel-skyline.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.2.0"
+  }
+}

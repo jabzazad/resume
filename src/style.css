@@ -1,0 +1,750 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --bg-2: #111a2e;
+  --fg: #e8ecf4;
+  --fg-dim: #9aa7bd;
+  --accent: #ffb74d;
+  --road: #1a2440;
+  --road-line: #ffd580;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #eaf6ff;
+    --bg-2: #d5ecfb;
+    --fg: #16233d;
+    --fg-dim: #4d6079;
+    --accent: #c96f1f;
+    --road: #26292e;
+    --road-line: #ffe066;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--accent);
+  color: #111;
+  padding: 0.5rem 1rem;
+  z-index: 100;
+}
+.skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+
+.mode-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(4px);
+}
+
+#tldr-open {
+  font: inherit;
+  font-weight: 700;
+  background: var(--bg-2);
+  color: var(--fg);
+  border: 1px solid var(--fg-dim);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+}
+#tldr-open:hover {
+  border-color: var(--accent);
+}
+
+#tldr-dialog {
+  max-width: 30rem;
+  width: calc(100% - 2rem);
+  border: none;
+  border-radius: 12px;
+  padding: 1.5rem;
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+#tldr-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+#tldr-dialog h2 {
+  margin-top: 0;
+}
+#tldr-dialog ul {
+  padding-left: 1.2rem;
+}
+#tldr-dialog li {
+  margin-bottom: 0.5rem;
+}
+.tldr-contact a {
+  color: var(--accent);
+}
+#tldr-close {
+  font: inherit;
+  background: var(--bg-2);
+  color: var(--fg);
+  border: 1px solid var(--fg-dim);
+  border-radius: 999px;
+  padding: 0.4rem 1.1rem;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+#tldr-close:hover {
+  border-color: var(--accent);
+}
+
+.controls-hint {
+  text-align: center;
+  color: var(--fg-dim);
+  font-size: 0.85rem;
+  padding: 0.5rem 1rem 1rem;
+}
+kbd {
+  background: var(--bg-2);
+  border: 1px solid var(--fg-dim);
+  border-radius: 4px;
+  padding: 0 0.35rem;
+}
+
+/* --- Base (no-JS / reduced-motion / "read as page") document flow --- */
+
+#viewport {
+  position: relative;
+}
+
+.parallax,
+.road,
+.avatar,
+.exhaust-puff,
+.pistol-icon,
+.muzzle-flash,
+.bullet-trail,
+.grenade,
+.explosion,
+.medkit-pulse {
+  display: none; /* only shown once ride mode is actually active */
+}
+
+#content.track {
+  display: block;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 4rem;
+}
+
+.stop {
+  padding-block: 2.5rem;
+  border-bottom: 1px solid var(--bg-2);
+}
+.stop:last-child {
+  border-bottom: none;
+}
+
+.stop h1 {
+  font-size: 2rem;
+  margin-bottom: 0.25rem;
+}
+.stop h2 {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+.tagline {
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+.subtitle {
+  color: var(--fg-dim);
+}
+
+.hero-photo {
+  border-radius: 12px;
+  margin-bottom: 1.25rem;
+  max-width: 20rem;
+}
+
+.dates {
+  display: block;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.company-name {
+  color: var(--fg-dim);
+  margin-top: -0.6rem;
+  margin-bottom: 1rem;
+}
+
+.section-note {
+  color: var(--fg-dim);
+  font-size: 0.85rem;
+  font-style: italic;
+  margin-top: -0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.skills-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.skills-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg-2);
+  border-radius: 8px;
+  padding: 0.4rem 0.75rem;
+}
+.skills-list img {
+  border-radius: 6px;
+}
+
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1rem;
+}
+.contact-list a {
+  color: var(--accent);
+}
+
+/* --- Ride mode: horizontal side-scroll enhancement --- */
+
+body.ride-mode #viewport {
+  height: 100dvh;
+  overflow: hidden;
+  touch-action: none;
+}
+
+body.ride-mode .parallax,
+body.ride-mode .road,
+body.ride-mode .avatar,
+body.ride-mode .exhaust-puff,
+body.ride-mode .pistol-icon,
+body.ride-mode .muzzle-flash,
+body.ride-mode .bullet-trail,
+body.ride-mode .grenade,
+body.ride-mode .explosion,
+body.ride-mode .medkit-pulse {
+  display: block;
+}
+
+body.ride-mode .parallax {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+/* --- Dark theme (default): night sky, stars, moon glow --- */
+body.ride-mode .parallax-sky {
+  background-image: radial-gradient(120px 120px at 85% 15%, rgba(255, 244, 214, 0.55), rgba(255, 244, 214, 0.12) 55%, transparent 70%),
+    radial-gradient(1.2px 1.2px at 15px 25px, rgba(255, 255, 255, 0.85) 50%, transparent 51%),
+    radial-gradient(1px 1px at 70px 95px, rgba(255, 255, 255, 0.6) 50%, transparent 51%),
+    radial-gradient(0.8px 0.8px at 140px 45px, rgba(255, 255, 255, 0.5) 50%, transparent 51%),
+    linear-gradient(var(--bg), var(--bg-2));
+  background-repeat: no-repeat, repeat, repeat, repeat, no-repeat;
+  background-size: 100% 100%, 230px 170px, 330px 210px, 270px 150px, 100% 100%;
+}
+
+/* Distant skyline: procedurally-painted pixel art (scripts/pixel-skyline.mjs),
+   muted/hazy palette, sparse dim windows — too far to see them clearly. */
+body.ride-mode .parallax-buildings-far {
+  bottom: 20%;
+  top: auto;
+  height: 32%;
+  background-image: url("/assets/skyline-far.png");
+  background-repeat: repeat-x;
+  background-position: bottom left;
+  background-size: auto 100%;
+  image-rendering: pixelated;
+  opacity: 0.85;
+}
+
+/* Near skyline: same technique, saturated colors, brighter cyan/amber
+   windows and occasional rooftop lights baked directly into the art. */
+body.ride-mode .parallax-buildings {
+  bottom: 22%;
+  top: auto;
+  height: 40%;
+  background-image: url("/assets/skyline-near.png");
+  background-repeat: repeat-x;
+  background-position: bottom left;
+  background-size: auto 100%;
+  image-rendering: pixelated;
+  animation: skyline-pulse 4s ease-in-out infinite;
+}
+
+@keyframes skyline-pulse {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.08);
+  }
+}
+
+/* --- Light theme: clear blue sky, sun glow, drifting clouds ---
+   Must come AFTER the base/dark rules above: identical selector specificity
+   means source order decides the winner, and a media query being satisfied
+   doesn't add specificity — verified this the hard way, the day skyline was
+   silently losing to the night one under prefers-color-scheme: light. */
+@media (prefers-color-scheme: light) {
+  body.ride-mode .parallax-sky {
+    background-image: radial-gradient(100px 100px at 82% 18%, rgba(255, 250, 210, 0.95), rgba(255, 240, 170, 0.4) 55%, transparent 72%),
+      linear-gradient(var(--bg), #bfe3fa);
+    background-repeat: no-repeat, no-repeat;
+    background-size: 100% 100%, 100% 100%;
+  }
+
+  body.ride-mode .parallax-clouds {
+    background-image: radial-gradient(28px 14px at 40px 20px, #fff 60%, transparent 62%),
+      radial-gradient(20px 12px at 65px 14px, #fff 60%, transparent 62%),
+      radial-gradient(22px 12px at 15px 16px, #fff 60%, transparent 62%),
+      radial-gradient(24px 12px at 220px 60px, #fff 60%, transparent 62%),
+      radial-gradient(18px 10px at 245px 55px, #fff 60%, transparent 62%),
+      radial-gradient(20px 11px at 400px 30px, #fff 60%, transparent 62%),
+      radial-gradient(26px 13px at 425px 25px, #fff 60%, transparent 62%);
+    background-repeat: repeat-x;
+    background-size: 520px 100%;
+    opacity: 0.9;
+  }
+
+  body.ride-mode .parallax-buildings-far {
+    background-image: url("/assets/skyline-far-day.png");
+    opacity: 0.9;
+  }
+
+  body.ride-mode .parallax-buildings {
+    background-image: url("/assets/skyline-near-day.png");
+    animation: none; /* daytime glass doesn't "twinkle" */
+  }
+}
+
+body.ride-mode .road {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22%;
+  background: var(--road);
+  border-top: 3px solid var(--road-line);
+  will-change: transform;
+}
+body.ride-mode .road::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--road-line) 0 40px,
+    transparent 40px 100px
+  );
+  opacity: 0.6;
+  top: 45%;
+  height: 6px;
+}
+
+body.ride-mode .avatar {
+  position: absolute;
+  left: 6%;
+  bottom: 6%;
+  width: 132px;
+  height: auto;
+  z-index: 5;
+  animation: idle-bob 1.6s ease-in-out infinite;
+}
+
+@keyframes idle-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+body.ride-mode .exhaust-puff {
+  position: absolute;
+  left: 7.5%;
+  bottom: 7%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(210, 210, 210, 0.6), rgba(210, 210, 210, 0) 70%);
+  z-index: 4;
+  opacity: 0;
+  animation: exhaust-drift 1.6s ease-out infinite;
+}
+body.ride-mode .exhaust-puff-1 {
+  animation-delay: 0s;
+}
+body.ride-mode .exhaust-puff-2 {
+  animation-delay: 0.55s;
+}
+body.ride-mode .exhaust-puff-3 {
+  animation-delay: 1.1s;
+}
+
+@keyframes exhaust-drift {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.5);
+  }
+  20% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-22px, -12px) scale(1.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.ride-mode .exhaust-puff {
+    display: none;
+  }
+}
+
+/* Quickdraw Easter egg (Space bar) — JS toggles .firing/.drawn to (re)start these. */
+body.ride-mode .pistol-icon {
+  position: absolute;
+  left: calc(6% + 76px);
+  bottom: 12.5%;
+  width: 44px;
+  height: auto;
+  image-rendering: pixelated;
+  z-index: 6;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.8));
+}
+body.ride-mode .pistol-icon.drawn {
+  animation: pistol-draw 0.42s ease-out 1;
+}
+@keyframes pistol-draw {
+  0% {
+    opacity: 0;
+    transform: translateX(-3px) scale(0.85);
+  }
+  18% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+body.ride-mode .muzzle-flash {
+  position: absolute;
+  left: calc(6% + 116px);
+  bottom: 16%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6d0 0%, #ffcf5c 40%, rgba(255, 138, 46, 0) 70%);
+  z-index: 6;
+  opacity: 0;
+  pointer-events: none;
+}
+body.ride-mode .muzzle-flash.firing {
+  animation: muzzle-flash-pop 0.18s ease-out 1;
+}
+
+body.ride-mode .bullet-trail {
+  position: absolute;
+  left: calc(6% + 126px);
+  bottom: 18.5%;
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, #fff6d0, rgba(255, 246, 208, 0));
+  z-index: 6;
+  opacity: 0;
+  transform-origin: left center;
+  pointer-events: none;
+}
+body.ride-mode .bullet-trail.firing {
+  animation: bullet-fly 0.25s ease-out 1;
+}
+
+@keyframes muzzle-flash-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes bullet-fly {
+  0% {
+    opacity: 1;
+    transform: scaleX(0.3) translateX(0);
+  }
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1) translateX(220px);
+  }
+}
+
+body.ride-mode #viewport.screen-shake {
+  animation: screen-shake 0.22s ease-in-out 1;
+}
+
+@keyframes screen-shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-3px, 1px);
+  }
+  50% {
+    transform: translate(3px, -1px);
+  }
+  75% {
+    transform: translate(-2px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.ride-mode .pistol-icon.drawn,
+  body.ride-mode .muzzle-flash.firing,
+  body.ride-mode .bullet-trail.firing,
+  body.ride-mode #viewport.screen-shake {
+    animation: none;
+  }
+}
+
+/* Random flair while riding forward: a thrown grenade + its burst.
+   Two elements, timed with animation-delay so the burst lands where the
+   grenade's arc ends. Purely decorative, same spirit as the pistol. */
+body.ride-mode .grenade {
+  position: absolute;
+  left: calc(6% + 105px);
+  bottom: 12%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #5c6244, #34381f 55%, #1c1e12 100%);
+  box-shadow: 0 0 0 2px #14150f, 0 1px 3px rgba(0, 0, 0, 0.5);
+  z-index: 6;
+  opacity: 0;
+  pointer-events: none;
+}
+body.ride-mode .grenade.firing {
+  animation: grenade-arc 0.55s ease-in 1;
+}
+@keyframes grenade-arc {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(60px, -55px) rotate(180deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(110px, 0) rotate(360deg);
+  }
+}
+
+body.ride-mode .explosion {
+  position: absolute;
+  left: calc(6% + 210px);
+  bottom: 11%;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6d0 0%, #ffb347 35%, #ff5a28 55%, rgba(255, 90, 40, 0) 75%);
+  z-index: 6;
+  opacity: 0;
+  pointer-events: none;
+}
+body.ride-mode .explosion.firing {
+  animation: explosion-burst 0.6s ease-out 1;
+  animation-delay: 0.5s; /* roughly matches the grenade's flight duration above */
+}
+@keyframes explosion-burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.6);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(2.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+}
+
+/* Random flair while riding backward: a medkit heal pulse on the rider. */
+body.ride-mode .medkit-pulse {
+  position: absolute;
+  left: calc(6% + 45px);
+  bottom: 14%;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #fff;
+  color: #d63b3b;
+  font: 900 15px/22px system-ui, sans-serif;
+  text-align: center;
+  z-index: 6;
+  opacity: 0;
+  pointer-events: none;
+}
+body.ride-mode .medkit-pulse.firing {
+  animation: medkit-pulse-anim 0.8s ease-out 1;
+}
+@keyframes medkit-pulse-anim {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.6);
+    box-shadow: 0 0 0 0 rgba(90, 220, 140, 0.5);
+  }
+  35% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 0 0 8px rgba(90, 220, 140, 0.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px) scale(1);
+    box-shadow: 0 0 0 16px rgba(90, 220, 140, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.ride-mode .grenade.firing,
+  body.ride-mode .explosion.firing,
+  body.ride-mode .medkit-pulse.firing {
+    animation: none;
+  }
+}
+
+body.ride-mode #content.track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  will-change: transform;
+}
+
+body.ride-mode .stop {
+  /* Slot width must stay a clean 100vw — the engine's maxWorld math
+     assumes uniform-width flex items. Readable-content max-width lives on
+     the children (below), never here, or the two constraints fight and
+     the engine over-translates past the real content (verified via
+     Playwright: Contact ended up rendered off-screen to the left). */
+  flex: 0 0 100vw;
+  /* padding-bottom must use a viewport-height unit, not %: CSS resolves
+     vertical padding percentages against the container's WIDTH, which at
+     100vw-wide flex items would blow the section height past the viewport
+     and clip content (learned the hard way via a Playwright screenshot). */
+  padding: 2rem 1.5rem 26vh;
+  max-height: 100%;
+  overflow: hidden;
+  border-bottom: none;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+body.ride-mode .stop > * {
+  max-width: 32rem;
+  margin-inline: auto;
+}
+
+/* The skyline behind the text is busy — a shadow alone wasn't enough
+   contrast (reported unreadable in dark mode). Use a solid card instead:
+   guarantees contrast against any background, in either theme, since it
+   reads var(--fg)/var(--bg) directly rather than trying to out-glow
+   whatever pixel art happens to be behind it. */
+body.ride-mode .stop > * {
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  border-radius: 8px;
+  padding: 0.5em 0.8em;
+}
+body.ride-mode .stop picture {
+  background: none;
+  padding: 0;
+}
+
+body.ride-mode .hero-photo {
+  max-width: 14rem;
+}
+
+body.ride-mode .stop.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.ride-mode .avatar {
+    animation: none;
+  }
+  body.ride-mode .parallax-buildings {
+    animation: none;
+  }
+}
